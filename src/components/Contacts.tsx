@@ -17,7 +17,22 @@ const workingHours = [
   { day: "Воскресенье", time: "11:00 — 18:00" }
 ];
 
+const contacts = {
+  address: "Укажем адрес барбершопа",
+  city: "Город, улица и номер здания",
+  phone: "+380 XX XXX XX XX",
+  phoneLink: "",
+  instagram: "",
+  telegram: "",
+  mapUrl: ""
+};
+
 export default function Contacts() {
+  const hasPhone = Boolean(contacts.phoneLink);
+  const hasInstagram = Boolean(contacts.instagram);
+  const hasTelegram = Boolean(contacts.telegram);
+  const hasMap = Boolean(contacts.mapUrl);
+
   return (
     <section className="contacts section" id="contacts">
       <div className="container">
@@ -40,35 +55,53 @@ export default function Contacts() {
           <div className="contacts-information">
             <article className="contact-card">
               <div className="contact-card-icon">
-                <MapPin size={22} />
+                <MapPin size={22} aria-hidden="true" />
               </div>
 
               <div className="contact-card-content">
                 <span className="contact-card-label">НАШ АДРЕС</span>
-                <h3>Укажем адрес барбершопа</h3>
-                <p>Город, улица и номер здания</p>
+                <h3>{contacts.address}</h3>
+                <p>{contacts.city}</p>
               </div>
 
-              <Navigation size={18} className="contact-card-arrow" />
+              <Navigation
+                size={18}
+                className="contact-card-arrow"
+                aria-hidden="true"
+              />
             </article>
 
             <article className="contact-card">
               <div className="contact-card-icon">
-                <Phone size={22} />
+                <Phone size={22} aria-hidden="true" />
               </div>
 
               <div className="contact-card-content">
                 <span className="contact-card-label">ТЕЛЕФОН</span>
-                <h3>+380 XX XXX XX XX</h3>
+
+                <h3>
+                  {hasPhone ? (
+                    <a href={`tel:${contacts.phoneLink}`}>
+                      {contacts.phone}
+                    </a>
+                  ) : (
+                    contacts.phone
+                  )}
+                </h3>
+
                 <p>Номер для связи и консультаций</p>
               </div>
 
-              <ArrowUpRight size={18} className="contact-card-arrow" />
+              <ArrowUpRight
+                size={18}
+                className="contact-card-arrow"
+                aria-hidden="true"
+              />
             </article>
 
             <article className="contact-card">
               <div className="contact-card-icon">
-                <Clock3 size={22} />
+                <Clock3 size={22} aria-hidden="true" />
               </div>
 
               <div className="contact-card-content">
@@ -89,13 +122,33 @@ export default function Contacts() {
               <span>МЫ В СОЦСЕТЯХ</span>
 
               <div className="contacts-social-links">
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <Instagram size={19} />
-                </a>
+                {hasInstagram && (
+                  <a
+                    href={contacts.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram CUTLINE"
+                  >
+                    <Instagram size={19} aria-hidden="true" />
+                  </a>
+                )}
 
-                <a href="https://t.me/" target="_blank" rel="noreferrer" aria-label="Telegram">
-                  <MessageCircle size={19} />
-                </a>
+                {hasTelegram && (
+                  <a
+                    href={contacts.telegram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Telegram CUTLINE"
+                  >
+                    <MessageCircle size={19} aria-hidden="true" />
+                  </a>
+                )}
+
+                {!hasInstagram && !hasTelegram && (
+                  <span className="contacts-social-placeholder">
+                    Ссылки появятся после настройки аккаунтов
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -106,17 +159,30 @@ export default function Contacts() {
 
               <div className="contacts-map-content">
                 <div className="contacts-map-pin">
-                  <MapPin size={27} />
+                  <MapPin size={27} aria-hidden="true" />
                 </div>
 
                 <span className="contacts-map-brand">CUTLINE</span>
                 <h3>Твоя точка стиля.</h3>
-                <p>Здесь появится карта с реальным адресом барбершопа.</p>
+                <p>
+                  Здесь появится карта с реальным адресом барбершопа.
+                </p>
 
-                <a href="#booking" className="button contacts-map-button">
-                  Проложить маршрут
-                  <ArrowUpRight size={17} />
-                </a>
+                {hasMap ? (
+                  <a
+                    href={contacts.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button contacts-map-button"
+                  >
+                    Проложить маршрут
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="contacts-map-unavailable">
+                    Карта появится после добавления адреса
+                  </span>
+                )}
               </div>
             </div>
 
@@ -129,7 +195,7 @@ export default function Contacts() {
 
         <div className="contacts-booking-banner">
           <div className="contacts-booking-icon">
-            <CalendarDays size={25} />
+            <CalendarDays size={25} aria-hidden="true" />
           </div>
 
           <div className="contacts-booking-text">
@@ -139,7 +205,7 @@ export default function Contacts() {
 
           <a href="#booking" className="button contacts-booking-button">
             Записаться онлайн
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>
       </div>
