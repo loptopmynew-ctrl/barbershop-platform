@@ -56,16 +56,8 @@
   grid-row: span 3;
 }
 
-.gallery-item-4 {
-  grid-column: span 4;
-  grid-row: span 3;
-}
-
-.gallery-item-5 {
-  grid-column: span 4;
-  grid-row: span 3;
-}
-
+.gallery-item-4,
+.gallery-item-5,
 .gallery-item-6 {
   grid-column: span 4;
   grid-row: span 3;
@@ -83,11 +75,6 @@
     filter 0.5s ease;
 }
 
-.gallery-item:hover .gallery-image {
-  transform: scale(1.07);
-  filter: grayscale(0%);
-}
-
 .gallery-item-overlay {
   position: absolute;
   inset: 0;
@@ -98,15 +85,7 @@
     rgba(9, 9, 9, 0.05) 100%
   );
   transition: background 0.3s ease;
-}
-
-.gallery-item:hover .gallery-item-overlay {
-  background: linear-gradient(
-    0deg,
-    rgba(9, 9, 9, 0.95) 0%,
-    rgba(9, 9, 9, 0.2) 65%,
-    rgba(9, 9, 9, 0.05) 100%
-  );
+  pointer-events: none;
 }
 
 .gallery-item-number {
@@ -127,6 +106,7 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
+  pointer-events: none;
 }
 
 .gallery-category {
@@ -161,13 +141,13 @@
     color 0.3s ease,
     background 0.3s ease,
     border-color 0.3s ease;
+  pointer-events: none;
 }
 
-.gallery-item:hover .gallery-item-action {
-  transform: rotate(45deg);
-  border-color: var(--accent);
-  color: #111;
-  background: var(--accent);
+.gallery-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  z-index: 2;
 }
 
 .gallery-footer {
@@ -190,16 +170,19 @@
   font-size: 14px;
 }
 
+/* Полноэкранный просмотр */
+
 .gallery-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 70px 90px;
   background: rgba(0, 0, 0, 0.96);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   animation: galleryFadeIn 0.25s ease both;
 }
 
@@ -214,6 +197,7 @@
 .gallery-lightbox-content img {
   width: 100%;
   max-height: calc(100vh - 190px);
+  max-height: calc(100svh - 190px);
   object-fit: contain;
 }
 
@@ -253,13 +237,6 @@
     border-color 0.25s ease;
 }
 
-.gallery-close:hover,
-.gallery-navigation:hover {
-  border-color: var(--accent);
-  color: #111;
-  background: var(--accent);
-}
-
 .gallery-close {
   top: 28px;
   right: 30px;
@@ -282,14 +259,55 @@
   right: 25px;
 }
 
+.gallery-close:focus-visible,
+.gallery-navigation:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 @keyframes galleryFadeIn {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
+
+/* Эффекты для устройств с мышью */
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover .gallery-image {
+    transform: scale(1.07);
+    filter: grayscale(0%);
+  }
+
+  .gallery-item:hover .gallery-item-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(9, 9, 9, 0.95) 0%,
+      rgba(9, 9, 9, 0.2) 65%,
+      rgba(9, 9, 9, 0.05) 100%
+    );
+  }
+
+  .gallery-item:hover .gallery-item-action {
+    transform: rotate(45deg);
+    border-color: var(--accent);
+    color: #111;
+    background: var(--accent);
+  }
+
+  .gallery-close:hover,
+  .gallery-navigation:hover {
+    border-color: var(--accent);
+    color: #111;
+    background: var(--accent);
+  }
+}
+
+/* Планшеты */
 
 @media (max-width: 900px) {
   .gallery-grid {
@@ -302,11 +320,7 @@
     grid-row: span 4;
   }
 
-  .gallery-item-2 {
-    grid-column: span 5;
-    grid-row: span 3;
-  }
-
+  .gallery-item-2,
   .gallery-item-3 {
     grid-column: span 5;
     grid-row: span 3;
@@ -329,6 +343,8 @@
     display: none;
   }
 }
+
+/* Телефоны */
 
 @media (max-width: 600px) {
   .gallery-heading {
@@ -378,32 +394,32 @@
   }
 
   .gallery-lightbox {
-    padding: 70px 15px;
+    padding: 75px 15px max(85px, env(safe-area-inset-bottom));
   }
 
   .gallery-lightbox-content img {
-    max-height: calc(100vh - 180px);
+    max-height: calc(100svh - 200px);
   }
 
   .gallery-close {
-    top: 15px;
+    top: max(15px, env(safe-area-inset-top));
     right: 15px;
   }
 
   .gallery-navigation {
     top: auto;
-    bottom: 20px;
-    width: 42px;
-    height: 42px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
     transform: none;
   }
 
   .gallery-previous {
-    left: calc(50% - 55px);
+    left: calc(50% - 58px);
   }
 
   .gallery-next {
-    right: calc(50% - 55px);
+    right: calc(50% - 58px);
   }
 }
 
@@ -419,10 +435,17 @@
   .gallery-item-title {
     font-size: 16px;
   }
+
+  .gallery-lightbox-caption p {
+    font-size: 18px;
+  }
 }
+
+/* Уменьшенное движение */
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-image,
+  .gallery-item-overlay,
   .gallery-item-action,
   .gallery-close,
   .gallery-navigation {
@@ -431,5 +454,11 @@
 
   .gallery-lightbox {
     animation: none;
+  }
+
+  .gallery-item:hover .gallery-image,
+  .gallery-item:hover .gallery-item-action,
+  .gallery-navigation {
+    transform: none;
   }
 }
