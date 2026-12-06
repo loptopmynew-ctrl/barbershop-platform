@@ -7,6 +7,7 @@ import Barbers from "./components/Barbers";
 import Gallery from "./components/Gallery";
 import About from "./components/About";
 import Contacts from "./components/Contacts";
+import Booking from "./components/Booking";
 import Footer from "./components/Footer";
 
 function HomePage() {
@@ -19,6 +20,7 @@ function HomePage() {
         <Barbers />
         <Gallery />
         <About />
+        <Booking />
         <Contacts />
       </main>
       <Footer />
