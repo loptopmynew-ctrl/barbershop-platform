@@ -3,9 +3,9 @@ import {
   ArrowUpRight,
   Award,
   Clock3,
+  Scissors,
   ShieldCheck,
-  Sparkles,
-  Users
+  Sparkles
 } from "lucide-react";
 import "./About.css";
 
@@ -57,6 +57,7 @@ export default function About() {
               alt="Интерьер барбершопа CUTLINE"
               className="about-image"
               loading="lazy"
+              decoding="async"
             />
 
             <div className="about-image-overlay" />
@@ -68,7 +69,7 @@ export default function About() {
             </div>
 
             <div className="about-image-badge">
-              <ScissorsIcon />
+              <Scissors size={19} strokeWidth={1.6} />
               <span>CRAFTED FOR MEN</span>
             </div>
           </div>
@@ -141,7 +142,7 @@ export default function About() {
                 <article className="about-advantage" key={item.number}>
                   <div className="about-advantage-top">
                     <span>{item.number}</span>
-                    <Icon size={23} strokeWidth={1.5} />
+                    <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
                   </div>
 
                   <h4>{item.title}</h4>
@@ -154,8 +155,4 @@ export default function About() {
       </div>
     </section>
   );
-}
-
-function ScissorsIcon() {
-  return <Users size={19} strokeWidth={1.6} />;
 }
