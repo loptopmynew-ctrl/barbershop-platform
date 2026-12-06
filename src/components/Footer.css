@@ -52,6 +52,7 @@
 
 .footer-socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 25px;
 }
@@ -70,10 +71,10 @@
     border-color 0.25s ease;
 }
 
-.footer-socials a:hover {
-  border-color: var(--accent);
-  color: #111;
-  background: var(--accent);
+.footer-social-placeholder {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
 }
 
 .footer-column-title {
@@ -102,6 +103,7 @@
 }
 
 .footer-navigation a svg {
+  flex-shrink: 0;
   color: var(--accent);
   opacity: 0;
   transform: translate(-4px, 4px);
@@ -110,17 +112,9 @@
     transform 0.25s ease;
 }
 
-.footer-navigation a:hover {
-  color: var(--text);
-}
-
-.footer-navigation a:hover svg {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
 .footer-contacts-column {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
 }
@@ -140,6 +134,17 @@
   color: var(--accent);
 }
 
+.footer-contact-item span,
+.footer-contact-item a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .footer-contact-link {
   display: inline-flex;
   align-items: center;
@@ -150,10 +155,6 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   transition: gap 0.25s ease;
-}
-
-.footer-contact-link:hover {
-  gap: 14px;
 }
 
 .footer-booking {
@@ -230,8 +231,46 @@
   transform: rotate(-45deg);
 }
 
-.footer-back-top:hover {
-  color: var(--accent);
+.footer-brand:focus-visible,
+.footer-socials a:focus-visible,
+.footer-navigation a:focus-visible,
+.footer-contact-item a:focus-visible,
+.footer-contact-link:focus-visible,
+.footer-booking-button:focus-visible,
+.footer-back-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-socials a:hover {
+    border-color: var(--accent);
+    color: #111;
+    background: var(--accent);
+  }
+
+  .footer-navigation a:hover {
+    color: var(--text);
+  }
+
+  .footer-navigation a:hover svg {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .footer-contact-link:hover {
+    gap: 14px;
+  }
+
+  .footer-back-top:hover {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 1100px) {
+  .footer-main {
+    gap: 45px;
+  }
 }
 
 @media (max-width: 900px) {
