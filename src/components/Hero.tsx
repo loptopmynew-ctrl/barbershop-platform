@@ -15,12 +15,15 @@ export default function Hero() {
       <div className="hero-background">
         <img
           src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2400&q=90"
-          alt="Премиальный интерьер барбершопа"
+          alt=""
+          aria-hidden="true"
           className="hero-image"
+          fetchPriority="high"
+          loading="eager"
         />
       </div>
 
-      <div className="hero-overlay" />
+      <div className="hero-overlay" aria-hidden="true" />
 
       <div className="container hero-container">
         <div className="hero-content">
@@ -69,7 +72,7 @@ export default function Hero() {
             <div className="hero-counter">
               <span className="hero-counter-number">01</span>
               <span className="hero-counter-divider" />
-              <span className="hero-counter-total">06</span>
+              <span className="hero-counter-total">01</span>
             </div>
           </div>
         </div>
@@ -86,7 +89,7 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="hero-bottom-gradient" />
+      <div className="hero-bottom-gradient" aria-hidden="true" />
     </section>
   );
 }
