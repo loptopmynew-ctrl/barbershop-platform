@@ -1,20 +1,27 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+
+import Header from "./components/Header";
+import Hero from "./components/Hero";
 
 function HomePage() {
   return (
-    <main>
-      <h1>BARBERSHOP PLATFORM</h1>
-      <p>Premium grooming experience.</p>
-    </main>
+    <>
+      <Header />
+
+      <main>
+        <Hero />
+      </main>
+    </>
   );
 }
 
 function AdminPage() {
   return (
-    <main>
-      <h1>Admin Dashboard</h1>
-      <p>Management panel will be implemented here.</p>
+    <main className="admin-placeholder">
+      <h1>Панель управления</h1>
+      <p>Здесь будет защищённая панель владельца барбершопа.</p>
+      <a href="/">Вернуться на сайт</a>
     </main>
   );
 }
