@@ -7,6 +7,7 @@ import Barbers from "./components/Barbers";
 import Gallery from "./components/Gallery";
 import About from "./components/About";
 import Contacts from "./components/Contacts";
+import Footer from "./components/Footer";
 
 function HomePage() {
   return (
@@ -20,6 +21,7 @@ function HomePage() {
         <About />
         <Contacts />
       </main>
+      <Footer />
     </>
   );
 }
