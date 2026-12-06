@@ -36,11 +36,6 @@
     border-color 0.3s ease;
 }
 
-.barber-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(198, 163, 107, 0.45);
-}
-
 .barber-image-wrapper {
   position: relative;
   height: 390px;
@@ -59,11 +54,6 @@
     filter 0.5s ease;
 }
 
-.barber-card:hover .barber-image {
-  transform: scale(1.06);
-  filter: grayscale(35%);
-}
-
 .barber-image-overlay {
   position: absolute;
   inset: 0;
@@ -73,6 +63,7 @@
     rgba(9, 9, 9, 0.15) 45%,
     transparent 100%
   );
+  pointer-events: none;
 }
 
 .barber-number {
@@ -115,12 +106,6 @@
     background 0.25s ease,
     color 0.25s ease,
     transform 0.25s ease;
-}
-
-.barber-image-action:hover {
-  transform: rotate(45deg);
-  color: #111;
-  background: var(--accent);
 }
 
 .barber-info {
@@ -168,6 +153,7 @@
 }
 
 .barber-experience svg {
+  flex-shrink: 0;
   color: var(--accent);
 }
 
@@ -200,16 +186,15 @@
 }
 
 .barber-booking svg {
+  flex-shrink: 0;
   color: var(--accent);
   transition: transform 0.25s ease;
 }
 
-.barber-booking:hover {
-  color: var(--accent);
-}
-
-.barber-booking:hover svg {
-  transform: translate(3px, -3px);
+.barber-booking:focus-visible,
+.barber-image-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
 }
 
 .barbers-footer {
@@ -240,9 +225,36 @@
   gap: 15px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .barber-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(198, 163, 107, 0.45);
+  }
+
+  .barber-card:hover .barber-image {
+    transform: scale(1.06);
+    filter: grayscale(35%);
+  }
+
+  .barber-image-action:hover {
+    transform: rotate(45deg);
+    color: #111;
+    background: var(--accent);
+  }
+
+  .barber-booking:hover {
+    color: var(--accent);
+  }
+
+  .barber-booking:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
 @media (max-width: 1000px) {
   .barbers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .barber-image-wrapper {
@@ -261,7 +273,7 @@
   }
 
   .barber-image-wrapper {
-    height: 420px;
+    height: 400px;
   }
 
   .barber-info {
@@ -281,12 +293,16 @@
 
 @media (max-width: 380px) {
   .barber-image-wrapper {
-    height: 350px;
+    height: 340px;
   }
 
   .barber-name,
   .barber-surname {
     font-size: 22px;
+  }
+
+  .barber-info {
+    padding-inline: 17px;
   }
 }
 
@@ -297,5 +313,12 @@
   .barber-booking,
   .barber-booking svg {
     transition: none;
+    animation: none;
+  }
+
+  .barber-card:hover,
+  .barber-card:hover .barber-image,
+  .barber-image-action:hover {
+    transform: none;
   }
 }
