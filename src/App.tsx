@@ -1,16 +1,16 @@
 
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Services from "./components/Services";
 
 function HomePage() {
   return (
     <>
       <Header />
-
       <main>
         <Hero />
+        <Services />
       </main>
     </>
   );
