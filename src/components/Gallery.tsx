@@ -1,6 +1,12 @@
 
-import { useState } from "react";
-import { ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  X,
+  ChevronLeft,
+  ChevronRight
+} from "lucide-react";
+
 import "./Gallery.css";
 
 const galleryImages = [
@@ -51,6 +57,9 @@ const galleryImages = [
 export default function Gallery() {
   const [activeImage, setActiveImage] = useState<number | null>(null);
 
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   const closeGallery = () => setActiveImage(null);
 
   const showPrevious = () => {
@@ -68,6 +77,61 @@ export default function Gallery() {
         : (current + 1) % galleryImages.length
     );
   };
+
+  useEffect(() => {
+    if (activeImage === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeGallery();
+      }
+
+      if (event.key === "ArrowLeft") {
+        showPrevious();
+      }
+
+      if (event.key === "ArrowRight") {
+        showNext();
+      }
+
+      if (event.key === "Tab") {
+        const focusableElements =
+          lightboxRef.current?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          );
+
+        if (!focusableElements?.length) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement =
+          focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === lastElement
+        ) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeImage]);
 
   return (
     <section className="gallery section" id="gallery">
@@ -98,18 +162,29 @@ export default function Gallery() {
             >
               <img
                 src={item.image}
-                alt={item.title}
+                alt=""
                 className="gallery-image"
                 loading="lazy"
+                decoding="async"
               />
 
-              <span className="gallery-item-overlay" />
+              <span
+                className="gallery-item-overlay"
+                aria-hidden="true"
+              />
 
-              <span className="gallery-item-number">{item.id}</span>
+              <span className="gallery-item-number">
+                {item.id}
+              </span>
 
               <span className="gallery-item-content">
-                <span className="gallery-category">{item.category}</span>
-                <span className="gallery-item-title">{item.title}</span>
+                <span className="gallery-category">
+                  {item.category}
+                </span>
+
+                <span className="gallery-item-title">
+                  {item.title}
+                </span>
               </span>
 
               <span className="gallery-item-action">
@@ -127,17 +202,20 @@ export default function Gallery() {
 
       {activeImage !== null && (
         <div
+          ref={lightboxRef}
           className="gallery-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Просмотр фотографии"
+          aria-label="Просмотр фотографий галереи"
+          tabIndex={-1}
           onClick={closeGallery}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             className="gallery-close"
             onClick={closeGallery}
-            aria-label="Закрыть"
+            aria-label="Закрыть галерею"
           >
             <X size={25} />
           </button>
@@ -161,7 +239,9 @@ export default function Gallery() {
             <img
               src={galleryImages[activeImage].image}
               alt={galleryImages[activeImage].title}
+              decoding="async"
             />
+
             <div className="gallery-lightbox-caption">
               <span>{galleryImages[activeImage].category}</span>
               <p>{galleryImages[activeImage].title}</p>
