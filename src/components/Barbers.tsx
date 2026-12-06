@@ -1,10 +1,10 @@
 
 import {
   ArrowUpRight,
-  Instagram,
   Scissors,
   Star
 } from "lucide-react";
+
 import "./Barbers.css";
 
 const barbers = [
@@ -71,23 +71,31 @@ export default function Barbers() {
               <div className="barber-image-wrapper">
                 <img
                   src={barber.image}
-                  alt={`${barber.name} ${barber.surname}`}
+                  alt={`Портрет мастера ${barber.name} ${barber.surname}`}
                   className="barber-image"
                   loading="lazy"
+                  decoding="async"
                 />
 
-                <div className="barber-image-overlay" />
+                <div
+                  className="barber-image-overlay"
+                  aria-hidden="true"
+                />
 
-                <span className="barber-number">{barber.id}</span>
+                <span className="barber-number">
+                  {barber.id}
+                </span>
 
-                <span className="barber-role">{barber.role}</span>
+                <span className="barber-role">
+                  {barber.role}
+                </span>
 
                 <a
                   href="#booking"
                   className="barber-image-action"
-                  aria-label={`Записаться к ${barber.name}`}
+                  aria-label={`Записаться к мастеру ${barber.name} ${barber.surname}`}
                 >
-                  <ArrowUpRight size={22} />
+                  <ArrowUpRight size={22} aria-hidden="true" />
                 </a>
               </div>
 
@@ -97,20 +105,30 @@ export default function Barbers() {
                     <h3 className="barber-name">
                       {barber.name}
                     </h3>
-                    <h3 className="barber-surname">
+
+                    <p className="barber-surname">
                       {barber.surname}
-                    </h3>
+                    </p>
                   </div>
 
-                  <div className="barber-rating">
-                    <Star size={14} fill="currentColor" />
+                  <div
+                    className="barber-rating"
+                    aria-label={`Рейтинг ${barber.rating} из 5`}
+                  >
+                    <Star
+                      size={14}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
                     <span>{barber.rating}</span>
                   </div>
                 </div>
 
                 <div className="barber-experience">
-                  <Scissors size={14} />
+                  <Scissors size={14} aria-hidden="true" />
+
                   <span>{barber.experience}</span>
+
                   <span className="barber-reviews">
                     {barber.reviews} отзывов
                   </span>
@@ -120,9 +138,13 @@ export default function Barbers() {
                   {barber.specialty}
                 </p>
 
-                <a href="#booking" className="barber-booking">
+                <a
+                  href="#booking"
+                  className="barber-booking"
+                  aria-label={`Выбрать мастера ${barber.name} ${barber.surname}`}
+                >
                   ВЫБРАТЬ МАСТЕРА
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -134,7 +156,10 @@ export default function Barbers() {
             <span className="barbers-footer-label">
               YOUR STYLE. OUR CRAFT.
             </span>
-            <p>Твой образ начинается с правильного мастера.</p>
+
+            <p>
+              Твой образ начинается с правильного мастера.
+            </p>
           </div>
 
           <a
@@ -142,7 +167,7 @@ export default function Barbers() {
             className="button button-outline barbers-all-button"
           >
             Выбрать мастера
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>
