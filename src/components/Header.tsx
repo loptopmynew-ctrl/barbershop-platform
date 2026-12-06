@@ -7,6 +7,7 @@ const navigation = [
   { label: "Услуги", href: "#services" },
   { label: "Мастера", href: "#barbers" },
   { label: "Галерея", href: "#gallery" },
+  { label: "О нас", href: "#about" },
   { label: "Контакты", href: "#contacts" }
 ];
 
@@ -22,12 +23,17 @@ export default function Header() {
           <span className="brand-icon">
             <Scissors size={22} />
           </span>
+
           <span className="brand-name">
             CUT<span>LINE</span>
           </span>
         </a>
 
-        <nav className={`navigation ${menuOpen ? "navigation-open" : ""}`}>
+        <nav
+          id="main-navigation"
+          className={`navigation ${menuOpen ? "navigation-open" : ""}`}
+          aria-label="Основная навигация"
+        >
           {navigation.map((item) => (
             <a
               key={item.href}
@@ -40,7 +46,11 @@ export default function Header() {
           ))}
         </nav>
 
-        <a href="#booking" className="header-booking">
+        <a
+          href="#booking"
+          className="header-booking"
+          onClick={closeMenu}
+        >
           Записаться
         </a>
 
@@ -49,7 +59,8 @@ export default function Header() {
           className="mobile-menu-button"
           aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((previous) => !previous)}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
