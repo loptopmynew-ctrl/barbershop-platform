@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Menu, X, Scissors } from "lucide-react";
+import "./Header.css";
 
 const navigation = [
   { label: "Главная", href: "#home" },
