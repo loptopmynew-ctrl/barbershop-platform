@@ -48,18 +48,6 @@
     background 0.3s ease;
 }
 
-.service-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(198, 163, 107, 0.5);
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(198, 163, 107, 0.12),
-      transparent 45%
-    ),
-    var(--surface);
-}
-
 .service-card-top {
   display: flex;
   align-items: center;
@@ -135,6 +123,7 @@
 }
 
 .service-duration svg {
+  flex-shrink: 0;
   color: var(--accent);
 }
 
@@ -154,6 +143,7 @@
 }
 
 .service-booking svg {
+  flex-shrink: 0;
   color: var(--accent);
   transition: transform 0.25s ease;
 }
@@ -166,11 +156,30 @@
   transform: translate(3px, -3px);
 }
 
+.service-booking:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
 .services-note {
   margin-top: 28px;
   color: #666;
   font-size: 11px;
   text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(198, 163, 107, 0.5);
+    background:
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(198, 163, 107, 0.12),
+        transparent 45%
+      ),
+      var(--surface);
+  }
 }
 
 @media (max-width: 768px) {
@@ -184,23 +193,48 @@
   }
 
   .service-card {
-    min-height: 340px;
+    min-height: 320px;
     padding: 25px;
   }
 
   .service-icon {
     margin-top: 25px;
   }
+
+  .service-card-bottom {
+    padding-top: 24px;
+  }
 }
 
 @media (max-width: 380px) {
   .service-card {
+    min-height: 300px;
     padding: 20px;
   }
 
   .service-card-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
     gap: 10px;
+  }
+
+  .service-price {
+    font-size: 25px;
+  }
+
+  .service-duration {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-booking,
+  .service-booking svg {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
   }
 }
