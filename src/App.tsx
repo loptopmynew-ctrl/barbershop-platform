@@ -6,6 +6,7 @@ import Services from "./components/Services";
 import Barbers from "./components/Barbers";
 import Gallery from "./components/Gallery";
 import About from "./components/About";
+import Contacts from "./components/Contacts";
 
 function HomePage() {
   return (
@@ -17,6 +18,7 @@ function HomePage() {
         <Barbers />
         <Gallery />
         <About />
+        <Contacts />
       </main>
     </>
   );
