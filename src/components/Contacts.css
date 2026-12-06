@@ -45,11 +45,6 @@
     background 0.3s ease;
 }
 
-.contact-card:hover {
-  border-color: rgba(198, 163, 107, 0.4);
-  background: var(--surface-light);
-}
-
 .contact-card-icon {
   display: flex;
   flex-shrink: 0;
@@ -83,6 +78,16 @@
   overflow-wrap: anywhere;
 }
 
+.contact-card-content h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-card-content h3 a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .contact-card-content > p {
   margin-top: 7px;
   color: var(--muted);
@@ -112,11 +117,16 @@
   font-size: 10px;
 }
 
+.contacts-hours-row span {
+  min-width: 0;
+}
+
 .contacts-hours-row strong {
   flex-shrink: 0;
   color: var(--text);
   font-size: 10px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .contacts-social {
@@ -138,6 +148,8 @@
 
 .contacts-social-links {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -155,10 +167,10 @@
     background 0.25s ease;
 }
 
-.contacts-social-links a:hover {
-  border-color: var(--accent);
-  color: #111;
-  background: var(--accent);
+.contacts-social-placeholder {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
 }
 
 .contacts-map-wrapper {
@@ -195,6 +207,7 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
   transform: rotate(-12deg);
+  pointer-events: none;
 }
 
 .contacts-map-content {
@@ -246,6 +259,13 @@
 
 .contacts-map-button {
   margin-top: 25px;
+}
+
+.contacts-map-unavailable {
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 .contacts-map-caption {
@@ -316,6 +336,26 @@
   flex-shrink: 0;
 }
 
+.contacts-social-links a:focus-visible,
+.contacts-map-button:focus-visible,
+.contacts-booking-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-card:hover {
+    border-color: rgba(198, 163, 107, 0.4);
+    background: var(--surface-light);
+  }
+
+  .contacts-social-links a:hover {
+    border-color: var(--accent);
+    color: #111;
+    background: var(--accent);
+  }
+}
+
 @media (max-width: 900px) {
   .contacts-layout {
     grid-template-columns: 1fr;
@@ -346,9 +386,14 @@
   }
 
   .contacts-hours-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .contacts-hours-row strong {
+    font-size: 9px;
   }
 
   .contacts-map-placeholder {
@@ -388,8 +433,18 @@
     font-size: 9px;
   }
 
+  .contacts-hours-row strong {
+    font-size: 9px;
+  }
+
   .contacts-map-caption {
     font-size: 8px;
+  }
+
+  .contacts-social {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 }
 
